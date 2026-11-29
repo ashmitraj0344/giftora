@@ -103,28 +103,28 @@ async function seed() {
     }
 
     // 2. Seed Demo Customer
-    const customerEmail = 'customer@giftora.com';
+    const customerEmail = 'ashmit.raj2024@lpu.in';
     const existingCust = await User.findOne({ email: customerEmail });
     if (!existingCust) {
       const custHash = await bcrypt.hash('Customer@123', 10);
       await User.create({
-        name: 'Aarav Sharma',
+        name: 'Ashmit Raj',
         email: customerEmail,
         passwordHash: custHash,
         role: 'customer',
         phone: '+91 98111 22334',
         addresses: [
           {
-            street: '15 Lotus Boulevard, Sector 100',
-            city: 'Noida',
-            state: 'Uttar Pradesh',
-            postalCode: '201304',
+            street: 'Lovely Professional University (LPU), Jalandhar - Delhi G.T. Road',
+            city: 'Phagwara',
+            state: 'Punjab',
+            postalCode: '144411',
             country: 'India',
             isDefault: true,
           },
         ],
       });
-      console.log('✅ Seeded Customer: customer@giftora.com / Customer@123');
+      console.log('✅ Seeded Customer: ashmit.raj2024@lpu.in / Customer@123');
     } else {
       console.log('ℹ️ Customer user already exists.');
     }

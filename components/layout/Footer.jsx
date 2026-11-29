@@ -89,7 +89,7 @@ export const Footer = () => {
             <div className="pt-2 text-xs text-gray-300 space-y-2">
               <div className="flex items-center space-x-2.5">
                 <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
-                <span>Prestige Heritage Towers, MG Road, Bengaluru, Karnataka</span>
+                <span>Lovely Professional University (LPU), Jalandhar - Delhi G.T. Road, Phagwara, Punjab - 144411</span>
               </div>
               <div className="flex items-center space-x-2.5">
                 <Phone className="w-4 h-4 text-gold flex-shrink-0" />
@@ -97,7 +97,7 @@ export const Footer = () => {
               </div>
               <div className="flex items-center space-x-2.5">
                 <Mail className="w-4 h-4 text-gold flex-shrink-0" />
-                <span>concierge@giftora.com</span>
+                <span>ashmit.raj2024@lpu.in</span>
               </div>
             </div>
           </div>

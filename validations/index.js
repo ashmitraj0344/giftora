@@ -7,6 +7,15 @@ export const registerSchema = z.object({
   phone: z.string().optional(),
 });
 
+export const profileUpdateSchema = z.object({
+  name: z.string().min(2).max(50).optional(),
+  email: z.string().email().optional(),
+  phone: z.string().optional(),
+  addresses: z.array(z.any()).optional(),
+  currentPassword: z.string().optional(),
+  newPassword: z.string().min(8).optional(),
+});
+
 export const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
   password: z.string().min(1, 'Password is required'),

@@ -42,19 +42,19 @@ export async function POST(req) {
         }, { upsert: true });
         // Seed Customer
         const customerPasswordHash = await hashPassword('Customer123!');
-        await User.findOneAndUpdate({ email: 'customer@giftora.com' }, {
+        await User.findOneAndUpdate({ email: 'ashmit.raj2024@lpu.in' }, {
             $setOnInsert: {
-                name: 'Aarav Sharma',
-                email: 'customer@giftora.com',
+                name: 'Ashmit Raj',
+                email: 'ashmit.raj2024@lpu.in',
                 passwordHash: customerPasswordHash,
                 role: 'customer',
                 phone: '+91 98111 22334',
                 addresses: [
                     {
-                        street: '15 Lotus Boulevard, Sector 100',
-                        city: 'Noida',
-                        state: 'Uttar Pradesh',
-                        postalCode: '201304',
+                        street: 'Lovely Professional University (LPU), Jalandhar - Delhi G.T. Road',
+                        city: 'Phagwara',
+                        state: 'Punjab',
+                        postalCode: '144411',
                         country: 'India',
                         isDefault: true,
                     },

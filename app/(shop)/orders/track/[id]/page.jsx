@@ -101,8 +101,8 @@ export default function OrderTrackingPage() {
         _id: 'mock_order_1',
         orderNumber: cleanId.startsWith('GFT') ? cleanId : `GFT-${cleanId.slice(-6)}`,
         customerDetails: {
-          name: 'Aarav Sharma',
-          email: 'customer@giftora.com',
+          name: 'Ashmit Raj',
+          email: 'ashmit.raj2024@lpu.in',
           phone: '+91 98111 22334',
         },
         orderItems: [
@@ -124,10 +124,10 @@ export default function OrderTrackingPage() {
           },
         ],
         shippingAddress: {
-          street: '15 Lotus Boulevard, Sector 100',
-          city: 'Noida',
-          state: 'Uttar Pradesh',
-          postalCode: '201304',
+          street: 'Lovely Professional University (LPU), Jalandhar - Delhi G.T. Road',
+          city: 'Phagwara',
+          state: 'Punjab',
+          postalCode: '144411',
           country: 'India',
         },
         subtotal: 839,

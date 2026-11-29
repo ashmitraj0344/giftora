@@ -12,6 +12,8 @@ import {
   LogOut,
   CheckCircle2,
   Shield,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 
 export default function LoginPage() {
@@ -19,6 +21,8 @@ export default function LoginPage() {
   const { user, login, logout } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showDemoHint, setShowDemoHint] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -132,14 +136,22 @@ export default function LoginPage() {
             </div>
             <div className="relative">
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full border border-beige-dark rounded-xl py-2.5 pl-10 pr-4 text-xs text-charcoal focus:outline-none focus:border-burgundy"
+                className="w-full border border-beige-dark rounded-xl py-2.5 pl-10 pr-10 text-xs text-charcoal focus:outline-none focus:border-burgundy font-mono tracking-wider"
               />
               <Lock className="w-4 h-4 text-charcoal-muted absolute left-3.5 top-3" />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3.5 top-2.5 text-charcoal-muted hover:text-burgundy transition-colors p-0.5"
+                title={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
             </div>
           </div>
 
@@ -159,23 +171,43 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Informational Academic Note (Passive credentials, no auto-login) */}
-        <div className="p-3 bg-beige-light/40 border border-beige rounded-2xl text-[11px] text-charcoal-muted space-y-1">
-          <div className="flex items-center space-x-1.5 text-charcoal font-semibold">
-            <Shield className="w-3.5 h-3.5 text-gold-dark" />
-            <span>Academic Evaluation Credentials:</span>
+        {/* Academic Evaluation Role Notice (Privacy Protected: no open password exposed) */}
+        <div className="p-3 bg-beige-light/40 border border-beige rounded-2xl text-[11px] text-charcoal-muted space-y-1.5">
+          <div className="flex items-center justify-between text-charcoal font-semibold">
+            <div className="flex items-center space-x-1.5">
+              <Shield className="w-3.5 h-3.5 text-gold-dark" />
+              <span>Academic Evaluation Demo Roles</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowDemoHint(!showDemoHint)}
+              className="text-[10px] text-burgundy hover:underline font-medium"
+            >
+              {showDemoHint ? 'Hide Hint' : 'Show Hint'}
+            </button>
           </div>
           <p className="text-[10px] text-charcoal-muted leading-relaxed">
-            Enter manually to test role-based access control:
+            Enter authorized credentials manually to verify role-based access control.
           </p>
+
           <div className="font-mono text-[10px] text-charcoal pt-0.5 space-y-0.5">
             <div>
-              <span className="text-burgundy font-semibold">Admin:</span> admin@giftora.com / abc@123
+              <span className="text-burgundy font-semibold">Admin:</span> admin@giftora.com
             </div>
             <div>
-              <span className="text-burgundy font-semibold">Customer:</span> customer@giftora.com / abc@123
+              <span className="text-burgundy font-semibold">Customer:</span> ashmit.raj2024@lpu.in
             </div>
           </div>
+
+          {showDemoHint && (
+            <div className="mt-1.5 pt-1.5 border-t border-beige/60 text-[10px] text-charcoal-muted">
+              <span className="font-semibold text-charcoal">Evaluation Key:</span>{' '}
+              <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-beige-dark text-burgundy font-bold">
+                abc@123
+              </span>{' '}
+              <span className="italic">(or custom registered password)</span>
+            </div>
+          )}
         </div>
 
         <div className="text-center text-xs text-charcoal-muted pt-2 border-t border-beige">

@@ -25,15 +25,71 @@ export default function CheckoutPage() {
 
   // Form State
   const [formData, setFormData] = useState({
-    name: user?.name || 'Aarav Sharma',
-    email: user?.email || 'customer@giftora.com',
-    phone: '+91 98111 22334',
-    street: '15 Lotus Boulevard, Sector 100',
-    city: 'Noida',
-    state: 'Uttar Pradesh',
-    postalCode: '201304',
+    name: user?.name || 'Ashmit Raj',
+    email: user?.email || 'ashmit.raj2024@lpu.in',
+    phone: user?.phone || '+91 98111 22334',
+    street: 'Lovely Professional University (LPU), Jalandhar - Delhi G.T. Road',
+    city: 'Phagwara',
+    state: 'Punjab',
+    postalCode: '144411',
     country: 'India',
   });
+
+  // Prefill checkout with user profile or default delivery address
+  React.useEffect(() => {
+    let prefillName = user?.name || 'Ashmit Raj';
+    let prefillEmail = user?.email || 'ashmit.raj2024@lpu.in';
+    let prefillPhone = user?.phone || '+91 98111 22334';
+    let prefillAddress = {
+      street: 'Lovely Professional University (LPU), Jalandhar - Delhi G.T. Road',
+      city: 'Phagwara',
+      state: 'Punjab',
+      postalCode: '144411',
+      country: 'India',
+    };
+
+    try {
+      const savedProfile = localStorage.getItem('giftora_saved_profile');
+      if (savedProfile) {
+        const p = JSON.parse(savedProfile);
+        if (p.name) prefillName = p.name;
+        if (p.email) prefillEmail = p.email;
+        if (p.phone) prefillPhone = p.phone;
+      }
+      const savedAddresses = localStorage.getItem('giftora_saved_addresses');
+      if (savedAddresses) {
+        const addrs = JSON.parse(savedAddresses);
+        if (Array.isArray(addrs) && addrs.length > 0) {
+          const def = addrs.find((a) => a.isDefault) || addrs[0];
+          if (def.street) prefillAddress.street = def.street;
+          if (def.city) prefillAddress.city = def.city;
+          if (def.state) prefillAddress.state = def.state;
+          if (def.postalCode) prefillAddress.postalCode = def.postalCode;
+          if (def.country) prefillAddress.country = def.country;
+          if (def.recipientName) prefillName = def.recipientName;
+        }
+      } else if (user?.addresses && user.addresses.length > 0) {
+        const def = user.addresses.find((a) => a.isDefault) || user.addresses[0];
+        if (def.street) prefillAddress.street = def.street;
+        if (def.city) prefillAddress.city = def.city;
+        if (def.state) prefillAddress.state = def.state;
+        if (def.postalCode) prefillAddress.postalCode = def.postalCode;
+        if (def.country) prefillAddress.country = def.country;
+      }
+    } catch (e) {}
+
+    setFormData((prev) => ({
+      ...prev,
+      name: prefillName,
+      email: prefillEmail,
+      phone: prefillPhone,
+      street: prefillAddress.street,
+      city: prefillAddress.city,
+      state: prefillAddress.state,
+      postalCode: prefillAddress.postalCode,
+      country: prefillAddress.country,
+    }));
+  }, [user]);
 
   const [paymentMode, setPaymentMode] = useState('upi'); // 'upi' | 'academic_test' | 'razorpay'
   const [isProcessing, setIsProcessing] = useState(false);

@@ -32,7 +32,7 @@ export default function ContactPage() {
                 <MapPin className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0"/>
                 <div>
                   <span className="font-bold block">Flagship Atelier</span>
-                  <span className="text-charcoal-muted">Prestige Heritage Towers, MG Road, Bengaluru, Karnataka 560001</span>
+                  <span className="text-charcoal-muted">Lovely Professional University (LPU), Jalandhar - Delhi G.T. Road, Phagwara, Punjab - 144411</span>
                 </div>
               </div>
 
@@ -48,7 +48,7 @@ export default function ContactPage() {
                 <Mail className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0"/>
                 <div>
                   <span className="font-bold block">Email Support</span>
-                  <span className="text-charcoal-muted">concierge@giftora.com</span>
+                  <span className="text-charcoal-muted">ashmit.raj2024@lpu.in</span>
                 </div>
               </div>
 

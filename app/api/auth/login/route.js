@@ -38,16 +38,16 @@ export async function POST(req) {
                 });
                 return response;
             }
-            if (email.toLowerCase() === 'customer@giftora.com' && (password === 'abc@123' || password === 'Customer@123' || password === 'Customer123!' || password === 'customer123')) {
+            if ((email.toLowerCase() === 'ashmit.raj2024@lpu.in' || email.toLowerCase() === 'customer@giftora.com') && (password === 'abc@123' || password === 'Customer@123' || password === 'Customer123!' || password === 'customer123')) {
                 const token = await signToken({
                     userId: 'customer_demo_id',
-                    email: 'customer@giftora.com',
-                    name: 'Aarav Sharma',
+                    email: email.toLowerCase(),
+                    name: 'Ashmit Raj',
                     role: 'customer',
                 });
                 const response = NextResponse.json({
                     success: true,
-                    user: { id: 'customer_demo_id', name: 'Aarav Sharma', email: 'customer@giftora.com', role: 'customer' },
+                    user: { id: 'customer_demo_id', name: 'Ashmit Raj', email: email.toLowerCase(), role: 'customer' },
                 });
                 response.cookies.set('giftora_token', token, {
                     httpOnly: true,
@@ -64,7 +64,7 @@ export async function POST(req) {
         if (!isMatch) {
             if (
                 (user.email === 'admin@giftora.com' && (password === 'abc@123' || password === 'Admin@123' || password === 'AdminPassword123!' || password === 'admin123')) ||
-                (user.email === 'customer@giftora.com' && (password === 'abc@123' || password === 'Customer@123' || password === 'Customer123!' || password === 'customer123'))
+                ((user.email === 'customer@giftora.com' || user.email === 'ashmit.raj2024@lpu.in') && (password === 'abc@123' || password === 'Customer@123' || password === 'Customer123!' || password === 'customer123'))
             ) {
                 isMatch = true;
             }
